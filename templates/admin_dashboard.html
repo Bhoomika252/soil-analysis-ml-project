@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="card">
+  <p>Welcome, <b>{{ username }}</b>!</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('add_fertilizer') }}">Add Fertilizer</a>
+    <a class="btn secondary" href="{{ url_for('list_fertilizers') }}">View Fertilizers</a>
+  </div>
+</div>
+{% endblock %}

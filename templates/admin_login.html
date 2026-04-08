@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 align="center"> Login</h1>
+<form method="post" class="card narrow">
+  <label>Username
+    <input type="text" name="username" required>
+  </label>
+  <label>Password
+    <input type="password" name="password" required>
+  </label>
+  <button type="submit" class="btn">Login</button>
+  <a href="/admin/register">Create a Account ? </a>
+</form>
+{% endblock %}

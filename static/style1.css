@@ -1,0 +1,31 @@
+:root{
+  --bg:#0b1220; --card:#121a2b; --muted:#8aa0c8; --text:#e6edf6;
+  --accent:#4ea1ff; --accent2:#7cf; --danger:#ff5c5c; --ok:#2ecc71;
+  --border:#24324d;
+}
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,Ubuntu,Arial}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#0b1220 60%,#0f1630);}
+a{color:var(--accent);text-decoration:none}
+.nav{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:#0e1527;position:sticky;top:0}
+.brand a{font-weight:700;color:#fff}
+.nav a{margin:0 8px;color:#cfe2ff}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;color:#cfe2ff;font-size:14px;gap:6px}
+input,select,textarea{background:#0b1326;border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2)}
+.btn{background:var(--accent);color:#001534;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn.secondary{background:#2c3e75;color:#e2ecff}
+.btn.danger{background:var(--danger);color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;color:var(--text)}
+th,td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}
+th{color:#b8c9ef;font-weight:600}
+.pill{background:#1a2c52;color:#cfe2ff;border:1px solid var(--border);padding:6px 10px;border-radius:999px}
+.flash-wrap{max-width:1000px;margin:12px auto;padding:0 16px}
+.flash{padding:10px 12px;border-radius:10px;margin:8px 0}
+.flash.error{background:#3b1220;color:#ffd6e0;border:1px solid #6b1a2e}
+.flash.success{background:#123b2a;color:#d9ffef;border:1px solid #1f6b4a}
+.footer{color:#8aa0c8;text-align:center;padding:24px}
+.narrow{max-width:420px;margin-inline:auto}

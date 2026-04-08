@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Fertilizers</h1>
+<div class="card">
+  <div class="actions">
+    <a class="btn" href="{{ url_for('add_fertilizer') }}">+ Add New</a>
+  </div>
+  {% if rows and rows|length > 0 %}
+  <table>
+    <thead>
+      <tr>
+        <th>Crop</th><th>Fertilizer</th><th>Dosage</th><th>Notes</th><th>Photo</th><th>Added</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r['crop'] }}</td>
+        <td>{{ r['fertilizer'] }}</td>
+        <td>{{ r['dosage'] or '-' }}</td>
+        <td>{{ r['notes'] or '-' }}</td>
+        <td><img src="../static/uploads/{{ r['fphoto'] or '-' }}" width="250px" height="250px"></td>
+        <td>{{ r['created_at'] }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_fertilizer', fid=r['id']) }}" onsubmit="return confirm('Delete this entry?')">
+            <button class="btn danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No entries yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

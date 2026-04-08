@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Fertilizer</h1>
+<form method="post" class="card" enctype="multipart/form-data">
+  <div class="grid">
+    
+	<label>Crop
+      <input type="text" name="crop" value="{{ crop or '' }}" placeholder="e.g., Rice" required>
+    </label>
+    <label>Fertilizer
+      <input type="text" name="fertilizer" value="{{ fertilizer or '' }}" placeholder="e.g., Urea" required>
+    </label>
+
+    <label>Dosage
+      <input type="text" name="dosage" value="{{ dosage or '' }}" placeholder="e.g., 50 kg/acre">
+    </label>
+  </div>
+	<label>Fertilizer Image
+      <input type="file" name="file"  required>
+    </label>
+  <label>Notes
+    <textarea name="notes" rows="4" placeholder="Application timing, precautions, etc.">{{ notes or '' }}</textarea>
+  </label>
+  <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

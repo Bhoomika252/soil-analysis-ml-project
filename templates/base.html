@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{{ title or "Crop Advisor" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  <style>
+  /* ===== Slider Styles ===== */
+.slider {
+  position: relative;
+  max-width: 800px;
+  margin: 30px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.slides img {
+  width: 100%;
+  display: none;
+  border-radius: 16px;
+}
+
+.slides img.active {
+  display: block;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  padding: 12px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+}
+.prev { left: 15px; }
+.next { right: 15px; }
+.prev:hover, .next:hover { background: rgba(0,0,0,0.7); }
+
+.dots {
+  text-align: center;
+  padding: 12px;
+  background: rgba(255,255,255,0.6);
+}
+.dots span {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  display: inline-block;
+  background: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dots span.active {
+  background: var(--accent);
+}
+
+  </style>
+</head>
+<body style="background-image:url('https://i0.wp.com/razzanj.com/wp-content/uploads/2016/07/nature-landscape-nature-landscape-hd-image-download-wheat-farm-hd-wallpaper-notebook-background-wheat-farmers-wheat-farming-process-wheat-farming-in-kenya.jpg?ssl=1');">
+  <header class="nav">
+    <div class="brand"><a href="{{ url_for('predict') }}">🌾 Crop Advisor</a></div>
+    <nav>
+      
+      {% if session.get('admin_id') %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        <a href="{{ url_for('list_fertilizers') }}">Fertilizers</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('admin_login') }}">Admin Login</a>
+		
+      {% endif %}
+{% if session.get('user_id') %}
+        <a href="{{ url_for('predict') }}">Predict</a>
+<a href="{{ url_for('logout') }}">logout</a>
+	
+      {% endif %}
+
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="container">
+	 <div class="slider">
+    <div class="slides">
+      <img src="https://media.istockphoto.com/id/1469639791/photo/farmer-using-digital-tablet-in-corn-crop-cultivated-field-with-smart-farming-interface-icons.jpg?s=612x612&w=0&k=20&c=CEnLHATfACNoH_N3Ru5KoTOmAc5SbufJozvV_kcuwc4=" alt="Slide 1">
+      <img src="https://plus.unsplash.com/premium_photo-1661962692059-55d5a4319814?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWdyaWN1bHR1cmV8ZW58MHx8MHx8fDA%3D" alt="Slide 2">
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/024/495/516/small_2x/agricultural-technologies-for-growing-plants-and-scientific-research-in-the-field-of-biology-and-chemistry-of-nature-living-green-sprout-in-the-hands-of-a-farmer-generate-ai-free-photo.jpg" alt="Slide 3">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfUzKWFPylFtX_y98GxxBSVvwnlPqoGme0xQ&s" alt="Slide 4">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWdyaWN1bHR1cmV8ZW58MHx8MHx8fDA%3D" alt="Slide 5">
+    </div>
+    <a class="prev" onclick="moveSlide(-1)">&#10094;</a>
+    <a class="next" onclick="moveSlide(1)">&#10095;</a>
+    <div class="dots">
+      <span onclick="currentSlide(1)"></span>
+      <span onclick="currentSlide(2)"></span>
+      <span onclick="currentSlide(3)"></span>
+      <span onclick="currentSlide(4)"></span>
+      <span onclick="currentSlide(5)"></span>
+    </div>
+  </div>
+      {% block content %}{% endblock %}
+
+  </main>
+
+  <footer class="footer">
+    <small>&copy; {{ 2025 }} Crop Advisor</small>
+  </footer>
+  <script>
+  let slideIndex = 1;
+showSlide(slideIndex);
+
+function moveSlide(n) {
+  showSlide(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlide(slideIndex = n);
+}
+
+function showSlide(n) {
+  let slides = document.querySelectorAll(".slides img");
+  let dots = document.querySelectorAll(".dots span");
+  
+  if (n > slides.length) { slideIndex = 1 }
+  if (n < 1) { slideIndex = slides.length }
+
+  slides.forEach(s => s.classList.remove("active"));
+  dots.forEach(d => d.classList.remove("active"));
+
+  slides[slideIndex-1].classList.add("active");
+  dots[slideIndex-1].classList.add("active");
+}
+
+// Auto-play every 4s
+setInterval(() => { moveSlide(1); }, 4000);
+
+  
+  </script>
+</body>
+</html>

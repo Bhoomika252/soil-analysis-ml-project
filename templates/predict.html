@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Predict Crop</h1>
+<form method="post" class="card" id="predictForm">
+  <div class="grid">
+    <label>Temperature (°C)
+      <input type="number" step="0.1" name="Temperature" value="{{ form['Temperature'] }}" required>
+    </label>
+    <label>Humidity (%)
+      <input type="number" step="0.1" name="Humidity" value="{{ form['Humidity'] }}" required>
+    </label>
+    <label>Moisture (%)
+      <input type="number" step="0.1" name="Moisture" value="{{ form['Moisture'] }}" required>
+    </label>
+    <label>Nitrogen (N)
+      <input type="number" step="0.1" name="Nitrogen" value="{{ form['Nitrogen'] }}" required>
+    </label>
+    <label>Potassium (K)
+      <input type="number" step="0.1" name="Potassium" value="{{ form['Potassium'] }}" required>
+    </label>
+    <label>Phosphorous (P)
+      <input type="number" step="0.1" name="Phosphorous" value="{{ form['Phosphorous'] }}" required>
+    </label>
+
+  </div>
+  <button type="submit" class="btn">Predict</button>
+</form>
+
+{% if prediction %}
+  <div class="card">
+    <h2>Predicted Crop: <span class="pill">{{ prediction }}</span></h2>
+    <h2>Predicted Soil: <span class="pill">{{ predictions }}</span></h2>
+  </div>
+
+  <div class="card">
+    <h3>Recommended Fertilizers</h3>
+    {% if fertilizers and fertilizers|length > 0 %}
+      <table>
+        <thead>
+          <tr>
+            <th>Fertilizer</th><th>Dosage</th><th>Notes</th><th>Photo </th><th>Added</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in fertilizers %}
+          <tr>
+            <td>{{ f['fertilizer'] }}</td>
+            <td>{{ f['dosage'] or '-' }}</td>
+            <td>{{ f['notes'] or '-' }}</td>
+            <td><img src="/static/uploads/{{ f['fphoto'] or '-' }}" width="250px" height="250px"></td>
+            <td>{{ f['created_at'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No fertilizers found for <b>{{ prediction }}</b> yet.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
